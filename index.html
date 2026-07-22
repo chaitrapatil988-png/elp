@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly — Learn a craft, not a course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#20261F;
+    --desk-2:#262D22;
+    --paper:#F6F1E4;
+    --paper-dim:#EAE3D0;
+    --ink:#1B2019;
+    --ink-soft:#4B5245;
+    --moss:#6B8A6C;
+    --moss-deep:#4B6650;
+    --amber:#E3A94C;
+    --amber-glow: rgba(227,169,76,0.18);
+    --rule: rgba(246,241,228,0.14);
+    --rule-strong: rgba(246,241,228,0.28);
+    --radius: 6px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--desk);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:""; width:16px; height:1px; background:var(--amber); display:inline-block;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--paper);
+    line-height:1.08;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:'Inter';
+    font-weight:600;
+    font-size:14.5px;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .btn-primary{ background:var(--amber); color:#20261F; }
+  .btn-primary:hover{ transform:translateY(-2px); background:#f0b457; box-shadow:0 8px 20px var(--amber-glow); }
+  .btn-ghost{ border-color:var(--rule-strong); color:var(--paper); background:transparent; }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+  .btn-dark{ background:var(--ink); color:var(--paper); }
+  .btn-dark:hover{ transform:translateY(-2px); }
+
+  /* HEADER & NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(32,38,31,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;
+    font-size:18px;
+    letter-spacing:-0.02em;
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo .mark{
+    width:11px; height:11px;
+    background:var(--amber);
+    display:inline-block;
+    transform:rotate(45deg);
+  }
+  .nav-links{ display:flex; gap:28px; font-size:14.5px; font-weight:500; }
+  .nav-links a{ transition:color .18s ease; }
+  .nav-links a:hover{ color:var(--amber); }
+  .nav-actions{ display:flex; align-items:center; gap:14px; }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:180px 0 160px;
+    border-bottom:1px solid var(--rule);
+    text-align:center;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:radial-gradient(circle at center, rgba(20,24,19,0.3) 0%, rgba(20,24,19,0.85) 100%);
+    pointer-events:none;
+  }
+  .hero-bg-video{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    object-fit:cover; z-index:0; opacity:0.7; pointer-events:none;
+    filter:grayscale(10%);
+  }
+  .hero > .wrap{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+  
+  .hero-text{ display:flex; flex-direction:column; align-items:center; }
+  .hero-text h1{
+    font-size:clamp(48px, 6.5vw, 80px);
+    margin:16px 0 24px;
+    letter-spacing:-0.03em;
+    line-height:1.05;
+    text-shadow:0 4px 16px rgba(0,0,0,0.5);
+  }
+  .hero-text p{
+    font-size:20px; color:var(--paper); max-width:56ch; line-height:1.6; margin-bottom:48px;
+    text-shadow:0 2px 8px rgba(0,0,0,0.5);
+  }
+  .hero-cta{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+
+  /* STAT STRIP */
+  .stats{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    padding:32px 0; border-bottom:1px solid var(--rule);
+  }
+  .stat{ text-align:center; border-right:1px solid var(--rule); padding:6px 12px; }
+  .stat:last-child{ border-right:none; }
+  .stat .num{ font-family:'Fraunces'; font-size:32px; color:var(--amber); }
+  .stat .label{ font-family:'IBM Plex Mono'; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--paper-dim); margin-top:4px; }
+
+  /* CATEGORIES */
+  section{ padding:84px 0; }
+  .section-head{ max-width:640px; margin:0 auto 44px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .section-head h2{ font-size:clamp(30px, 3.8vw, 42px); margin-top:12px; }
+  .section-head p{ color:var(--paper-dim); margin-top:12px; font-size:16px; }
+  
+  .cat-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
+  }
+  .cat-card{
+    background:var(--desk-2);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:28px;
+    transition:all 0.25s ease;
+  }
+  .cat-card:hover{
+    transform:translateY(-4px); border-color:var(--amber); box-shadow:0 16px 32px -12px rgba(0,0,0,0.6);
+  }
+  .cat-card .icon-img{
+    width:100%; height:140px; object-fit:cover; border-radius:4px; margin-bottom:18px;
+  }
+  .cat-card h3{ font-size:20px; margin-bottom:8px; }
+  .cat-card p{ font-size:14px; color:var(--paper-dim); line-height:1.5; margin-bottom:16px; }
+  .cat-card .meta{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber); }
+
+  /* COMPARISON VS VIDEO COURSES */
+  .vs-section{
+    background:rgba(38,45,34,0.4);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .vs-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:24px;
+  }
+  .vs-card{
+    background:var(--desk-2); border:1px solid var(--rule); border-radius:8px; padding:32px;
+  }
+  .vs-card.accent{
+    border-color:var(--amber); background:rgba(227,169,76,0.06);
+  }
+  .vs-card h4{ font-size:22px; margin-bottom:16px; color:var(--paper); }
+  .vs-card ul li{ padding:10px 0; border-bottom:1px dashed var(--rule); font-size:14.5px; color:var(--paper-dim); display:flex; gap:10px; }
+
+  /* PORTFOLIO SHOWCASE GALLERY */
+  .showcase-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;
+  }
+  .showcase-card{
+    background:var(--desk-2);
+    border:1px solid var(--rule);
+    border-radius:8px;
+    overflow:hidden;
+    transition:all 0.25s ease;
+  }
+  .showcase-card:hover{
+    transform:translateY(-4px); border-color:var(--amber); box-shadow:0 20px 40px -15px rgba(0,0,0,0.6);
+  }
+  .showcase-card img{
+    width:100%; height:190px; object-fit:cover;
+  }
+  .showcase-body{ padding:20px; }
+  .showcase-body .tag{ font-family:'IBM Plex Mono'; font-size:11px; color:var(--amber); text-transform:uppercase; display:block; margin-bottom:4px; }
+  .showcase-body h4{ font-size:17px; margin-bottom:6px; }
+  .showcase-body p{ font-size:13px; color:var(--paper-dim); line-height:1.4; }
+
+  /* COURSES GRID */
+  .course-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .course-card{
+    background:var(--desk-2);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+    transition:all 0.25s ease;
+  }
+  .course-card:hover{
+    transform:translateY(-4px); border-color:var(--amber);
+  }
+  .course-card .swatch{
+    height:180px; position:relative; background-size:cover; background-position:center;
+    display:flex; align-items:flex-end; padding:16px;
+  }
+  .course-card .swatch::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(32,38,31,0.92) 0%, rgba(32,38,31,0.1) 70%);
+  }
+  .course-card .code{
+    position:relative; z-index:2; font-family:'IBM Plex Mono'; font-size:11px; background:var(--desk); padding:3px 8px; border-radius:3px; color:var(--amber); border:1px solid var(--rule);
+  }
+  .course-body{ padding:22px; }
+  .course-body .level{ font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--paper-dim); text-transform:uppercase; display:block; margin-bottom:6px; }
+  .course-body h4{ font-size:19px; margin-bottom:8px; }
+  .course-body p.meta{ font-size:13.5px; color:var(--paper-dim); line-height:1.45; margin-bottom:18px; }
+  .course-foot{ display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--rule); padding-top:14px; }
+  .course-foot .price{ font-family:'Fraunces'; font-size:22px; color:var(--amber); }
+  .course-foot .instructor{ font-size:13px; color:var(--paper-dim); }
+
+  /* METHODOLOGY TIMELINE */
+  .method-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .method-card{
+    background:var(--desk-2); border:1px solid var(--rule); border-radius:8px; padding:32px; position:relative;
+  }
+  .method-num{ font-family:'Fraunces'; font-size:48px; color:rgba(227,169,76,0.3); position:absolute; top:20px; right:24px; }
+  .method-card h4{ font-size:20px; margin-bottom:10px; color:var(--paper); }
+  .method-card p{ font-size:14px; color:var(--paper-dim); line-height:1.5; }
+
+  /* PRICING GRID */
+  .price-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .price-card{
+    background:var(--desk-2);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:36px 28px;
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured{
+    background:var(--paper); color:var(--ink); border-color:var(--paper);
+  }
+  .price-card.featured h4{ color:var(--ink); }
+  .price-card.featured .amount{ color:var(--ink); }
+  .price-card.featured .per{ color:var(--ink-soft); }
+  .price-card.featured ul li{ border-color:rgba(27,32,25,0.15); color:var(--ink); }
+  .price-card.featured ul li::before{ color:var(--moss-deep); }
+  
+  .price-card h4{ font-size:22px; margin-bottom:12px; }
+  .price-card .amount{ font-family:'Fraunces'; font-size:36px; color:var(--amber); margin-bottom:4px; }
+  .price-card .per{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--paper-dim); margin-bottom:24px; }
+  .price-card ul{ margin-bottom:32px; flex:1; }
+  .price-card ul li{ padding:10px 0; border-bottom:1px dashed var(--rule); font-size:14px; display:flex; align-items:center; gap:10px; }
+  .price-card ul li::before{ content:"✓"; color:var(--amber); font-weight:bold; }
+
+  /* TESTIMONIALS */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  .testi-card{
+    background:var(--desk-2); border:1px solid var(--rule); border-radius:6px; padding:28px;
+  }
+  .testi-card p{ font-size:14.5px; color:var(--paper-dim); line-height:1.6; font-style:italic; margin-bottom:20px; }
+  .testi-author{ display:flex; align-items:center; gap:14px; }
+  .testi-avatar{ width:44px; height:44px; border-radius:50%; object-fit:cover; }
+  .testi-name{ font-size:14px; font-weight:600; color:var(--paper); }
+  .testi-role{ font-size:12px; color:var(--paper-dim); }
+
+  /* FAQ ACCORDION */
+  .faq-list{ display:flex; flex-direction:column; gap:14px; max-width:840px; margin:0 auto; }
+  .faq-item{
+    background:var(--desk-2); border:1px solid var(--rule); border-radius:6px; overflow:hidden;
+  }
+  .faq-question{
+    padding:20px 24px; font-size:16px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
+  .faq-answer{
+    padding:0 24px 20px; font-size:14px; color:var(--paper-dim); line-height:1.6; border-top:1px dashed var(--rule); display:none;
+  }
+  .faq-item.open .faq-answer{ display:block; padding-top:14px; }
+
+  /* BANNER CTA */
+  .cta-banner{
+    background:linear-gradient(135deg, rgba(227,169,76,0.15) 0%, rgba(107,138,108,0.15) 100%);
+    border:1px solid var(--amber); border-radius:8px; padding:56px 40px; text-align:center; margin-top:40px;
+  }
+  .cta-banner h2{ font-size:36px; margin-bottom:14px; }
+  .cta-banner p{ color:var(--paper-dim); font-size:16.5px; max-width:54ch; margin:0 auto 28px; }
+
+  /* FOOTER */
+  footer{
+    background:var(--ink); border-top:1px solid var(--rule); padding:64px 0 32px; margin-top:80px;
+  }
+  .foot-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+  .foot-grid h5{ font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--amber); margin-bottom:16px; }
+  .foot-grid ul li{ margin-bottom:10px; font-size:14px; color:var(--paper-dim); }
+  .foot-grid ul li a:hover{ color:var(--paper); }
+  .foot-bottom{ border-top:1px solid var(--rule); padding-top:28px; display:flex; justify-content:space-between; font-size:13px; color:var(--paper-dim); }
+
+  @media (max-width:960px){
+    .hero-grid, .cat-grid, .vs-grid, .showcase-grid, .course-grid, .method-grid, .price-grid, .testi-grid, .foot-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION HEADER -->
+<header>
+  <nav>
+    <div class="logo"><a href="index.html" style="display:flex; align-items:center; gap:9px;"><img src="assets/stackly_ (1).webp" alt="Stackly Logo" style="height:48px; width:auto; border-radius:4px; filter:brightness(0) invert(1);"></a></div>
+    <div class="nav-links">
+      <a href="index.html" style="color:var(--amber);">Home</a>
+      <a href="about.html">About</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="courses.html">Courses</a>
+      <a href="instructors.html">Instructors</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="start-learning.html">Start learning</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <video class="hero-bg-video" autoplay loop muted playsinline>
+    <source src="assets/206779.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow" style="text-shadow:0 2px 10px rgba(0,0,0,0.8);">A new studio for practical mastery</span>
+      <h1>Learn a craft, not just a course.</h1>
+      <p>Intimate cohorts (12–20 learners), weekly live studio critique, and hands-on projects taught by practicing professionals in Indian Rupees (₹).</p>
+      <div class="hero-cta">
+        <a href="404.html" class="btn btn-primary" style="width:260px; padding:16px; font-size:16px; text-align:center; justify-content:center;">Start learning (in ₹) →</a>
+        <a href="404.html" class="btn btn-ghost" style="width:260px; padding:16px; font-size:16px; text-align:center; justify-content:center; background:rgba(32,38,31,0.6); backdrop-filter:blur(4px);">Explore all courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num">12,500+</div><div class="label">Craftsmen Taught</div></div>
+    <div class="stat"><div class="num">94%</div><div class="label">Completion Rate</div></div>
+    <div class="stat"><div class="num">48</div><div class="label">Active Studio Guilds</div></div>
+    <div class="stat"><div class="num">4.92 / 5</div><div class="label">Average Student Rating</div></div>
+  </div>
+</div>
+
+<!-- SUBJECT CATEGORIES -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Curriculum Architecture</span>
+      <h2>Six shelves of practical craft.</h2>
+      <p>Whether you are designing digital products or baking artisanal sourdough, our classes emphasize execution over passive watching.</p>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="assets/cat_illustration.png" class="icon-img" alt="Illustration">
+        <h3>Illustration & Design</h3>
+        <p>Editorial sketching, visual storytelling, and magazine layout design.</p>
+        <a href="404.html" class="meta" style="text-decoration:none; display:inline-block;">42 Active Cohorts →</a>
+      </div>
+
+      <div class="cat-card">
+        <img src="assets/cat_code.png" class="icon-img" alt="Code">
+        <h3>Code & Systems</h3>
+        <p>Practical Python scripts, web architecture, and developer tooling.</p>
+        <a href="404.html" class="meta" style="text-decoration:none; display:inline-block;">37 Active Cohorts →</a>
+      </div>
+
+      <div class="cat-card">
+        <img src="assets/cat_cooking.png" class="icon-img" alt="Culinary">
+        <h3>Culinary & Sourdough</h3>
+        <p>Wild starter maintenance, crumb structure, and wood-fired technique.</p>
+        <a href="404.html" class="meta" style="text-decoration:none; display:inline-block;">33 Active Cohorts →</a>
+      </div>
+
+      <div class="cat-card">
+        <img src="assets/cat_language.png" class="icon-img" alt="Language">
+        <h3>Conversational Language</h3>
+        <p>Weekly live conversation tables in Spanish, French, and Japanese.</p>
+        <a href="404.html" class="meta" style="text-decoration:none; display:inline-block;">29 Active Cohorts →</a>
+      </div>
+
+      <div class="cat-card">
+        <img src="assets/cat_music.png" class="icon-img" alt="Music">
+        <h3>Music & Audio Production</h3>
+        <p>Analogue synth patching, mixing by ear, and vocal arrangement.</p>
+        <a href="404.html" class="meta" style="text-decoration:none; display:inline-block;">21 Active Cohorts →</a>
+      </div>
+
+      <div class="cat-card">
+        <img src="assets/cat_business.png" class="icon-img" alt="Business">
+        <h3>Business & Studio Strategy</h3>
+        <p>Client proposals, freelance pricing models, and independent practice.</p>
+        <a href="404.html" class="meta" style="text-decoration:none; display:inline-block;">26 Active Cohorts →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY COURSEWRIGHT VS VIDEO PLAYLISTS -->
+<section class="vs-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Studio Methodology</span>
+      <h2>Why Stackly outperforms video playlists.</h2>
+      <p>Traditional video tutorial sites have an 8% completion rate. Here is why our studio model reaches 94% completion.</p>
+    </div>
+
+    <div class="vs-grid">
+      <div class="vs-card">
+        <h4 style="color:var(--paper-dim);">❌ Self-Paced Video Sites</h4>
+        <ul>
+          <li><span>⚠️</span> Passive watching without accountability</li>
+          <li><span>⚠️</span> Generic automated multiple-choice quizzes</li>
+          <li><span>⚠️</span> Isolated learning without peer feedback</li>
+          <li><span>⚠️</span> Outdated video libraries recorded years ago</li>
+        </ul>
+      </div>
+
+      <div class="vs-card accent">
+        <h4>✦ Stackly Studio Cohorts</h4>
+        <ul>
+          <li><span>✓</span> Intimate 12–20 student live studio sessions</li>
+          <li><span>✓</span> Weekly 1:1 video critiques from active industry mentors</li>
+          <li><span>✓</span> Real portfolio deliverables evaluated by practitioners</li>
+          <li><span>✓</span> Lifetime access to active guild community & archives</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT PORTFOLIO SHOWCASE GALLERY (NEW CONTENT & IMAGES) -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Student Showcase</span>
+      <h2>Real studio projects created by learners.</h2>
+      <p>Inspect actual portfolio pieces designed, built, and produced in our 6-week live studio cohorts.</p>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <img src="assets/project_illustration.png" alt="Editorial Portfolio Showcase">
+        <div class="showcase-body">
+          <span class="tag">Illustration & Art</span>
+          <h4>Editorial Cover Suite</h4>
+          <p>Created by Clara Bennett during the 6-week magazine illustration cohort.</p>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <img src="assets/project_code.png" alt="Developer Code Showcase">
+        <div class="showcase-body">
+          <span class="tag">Code & Systems</span>
+          <h4>Python Data Dashboard</h4>
+          <p>Built by David Chen for automated financial report data visualization.</p>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <img src="assets/project_bakery.png" alt="Artisanal Bakery Showcase">
+        <div class="showcase-body">
+          <span class="tag">Culinary Craft</span>
+          <h4>Artisanal Loaf Batch</h4>
+          <p>Baked by Elena Rostova after mastering wild yeast starter fermentation.</p>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <img src="assets/project_audio.png" alt="Audio Production Showcase">
+        <div class="showcase-body">
+          <span class="tag">Music Production</span>
+          <h4>Analogue Vocal Mix</h4>
+          <p>Produced by Owen Marsh with hardware synth layering & tape saturation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CLASSES -->
+<section style="background:rgba(38,45,34,0.4); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Fall 2026 Cohorts</span>
+      <h2>Featured practitioner classes.</h2>
+      <p>Enroll now in small live classes with personalized 1-on-1 instructor video critiques.</p>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="swatch" style="background-image:url('assets/course_illustration.png');"><span class="code">ILL-204</span></div>
+        <div class="course-body">
+          <span class="level">Intermediate · 6 weeks</span>
+          <h4>Editorial Illustration</h4>
+          <p class="meta">Build a 6-piece portfolio for magazines & zines.</p>
+          <div class="course-foot"><span class="price">₹6,999</span><span class="instructor">Marisol Vega</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="swatch" style="background-image:url('assets/course_python.png');"><span class="code">PY-101</span></div>
+        <div class="course-body">
+          <span class="level">Beginner · 4 weeks</span>
+          <h4>Python for Curious Minds</h4>
+          <p class="meta">Automate a real task from your own workday.</p>
+          <div class="course-foot"><span class="price">₹5,499</span><span class="instructor">Danilo Reyes</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="swatch" style="background-image:url('assets/course_sourdough.png');"><span class="code">BAK-110</span></div>
+        <div class="course-body">
+          <span class="level">Beginner · 1 weekend</span>
+          <h4>Sourdough From Scratch</h4>
+          <p class="meta">Starter, shaping, and your first three loaves.</p>
+          <div class="course-foot"><span class="price">₹3,499</span><span class="instructor">Halle Oduya</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="swatch" style="background-image:url('assets/course_spanish.png');"><span class="code">ESP-210</span></div>
+        <div class="course-body">
+          <span class="level">Intermediate · 8 weeks</span>
+          <h4>Conversational Spanish</h4>
+          <p class="meta">Weekly live table talk, no textbook drills.</p>
+          <div class="course-foot"><span class="price">₹6,299</span><span class="instructor">Nico Alarcón</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="swatch" style="background-image:url('assets/course_ux.png');"><span class="code">UX-305</span></div>
+        <div class="course-body">
+          <span class="level">Advanced · 6 weeks</span>
+          <h4>Product Design Critique Lab</h4>
+          <p class="meta">Weekly critiques on your live case study.</p>
+          <div class="course-foot"><span class="price">₹7,999</span><span class="instructor">Priya Nair</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="swatch" style="background-image:url('assets/course_piano.png');"><span class="code">PNO-140</span></div>
+        <div class="course-body">
+          <span class="level">Beginner · 5 weeks</span>
+          <h4>Piano By Ear</h4>
+          <p class="meta">Play three songs without reading a note.</p>
+          <div class="course-foot"><span class="price">₹4,999</span><span class="instructor">Owen Marsh</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO METHODOLOGY STEPS -->
+<section style="background:linear-gradient(180deg, rgba(32,38,31,0.6) 0%, rgba(38,45,34,0.4) 100%); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
+  <div class="wrap">
+    <div class="section-head" style="max-width:720px;">
+      <span class="eyebrow">STUDIO METHODOLOGY</span>
+      <h2 style="font-size:clamp(32px, 4vw, 44px); margin-top:10px;">Learning Framework — How a Stackly studio class runs.</h2>
+      <p style="font-size:16.5px; color:var(--paper-dim); margin-top:12px;">An intimate 4-step renaissance workshop model engineered for 94% completion rates, zero video clutter, and 1:1 mentor video feedback.</p>
+    </div>
+
+    <div class="grid-4" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; margin-top:40px;">
+      
+      <!-- STEP 1 -->
+      <div onclick="window.location.href='404.html'" style="display:flex; flex-direction:column; cursor:pointer; background:var(--desk-2); border:1px solid var(--rule-strong); border-radius:10px; padding:32px 24px; position:relative; transition:all 0.25s ease;" onmouseover="this.style.borderColor='var(--amber)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='var(--rule-strong)'; this.style.transform='translateY(0)';">
+        <span style="font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--amber); letter-spacing:0.12em; display:block; margin-bottom:12px;">STEP 01 / ENROLLMENT</span>
+        <h4 style="font-size:20px; color:var(--paper); margin-bottom:10px;">Select & Claim Seat</h4>
+        <p style="font-size:14px; color:var(--paper-dim); line-height:1.55; margin-bottom:16px;">Browse active craft shelves, pick your session time in IST, and lock in one of max 20 cohort seats.</p>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:var(--moss); background:rgba(107,138,108,0.15); padding:6px 10px; border-radius:4px; display:inline-block; margin-top:auto; align-self:flex-start;">✓ Max 20 Seats Cap</div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div onclick="window.location.href='404.html'" style="display:flex; flex-direction:column; cursor:pointer; background:var(--desk-2); border:1px solid var(--rule-strong); border-radius:10px; padding:32px 24px; position:relative; transition:all 0.25s ease;" onmouseover="this.style.borderColor='var(--amber)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='var(--rule-strong)'; this.style.transform='translateY(0)';">
+        <span style="font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--amber); letter-spacing:0.12em; display:block; margin-bottom:12px;">STEP 02 / LIVE WORKSHOP</span>
+        <h4 style="font-size:20px; color:var(--paper); margin-bottom:10px;">Attend Live Studio Hours</h4>
+        <p style="font-size:14px; color:var(--paper-dim); line-height:1.55; margin-bottom:16px;">Participate in weekly interactive studio sessions, real-time code/art walkthroughs, and peer discussions.</p>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:var(--moss); background:rgba(107,138,108,0.15); padding:6px 10px; border-radius:4px; display:inline-block; margin-top:auto; align-self:flex-start;">✓ 4K HD Recordings</div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div onclick="window.location.href='404.html'" style="display:flex; flex-direction:column; cursor:pointer; background:var(--desk-2); border:1px solid var(--amber); border-radius:10px; padding:32px 24px; position:relative; transition:all 0.25s ease; box-shadow:0 12px 28px -10px var(--amber-glow);" onmouseover="this.style.transform='translateY(-4px)';" onmouseout="this.style.transform='translateY(0)';">
+        <span style="font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--amber); letter-spacing:0.12em; display:block; margin-bottom:12px;">STEP 03 / DIRECT CRITIQUE</span>
+        <h4 style="font-size:20px; color:var(--paper); margin-bottom:10px;">1:1 Video Screencast</h4>
+        <p style="font-size:14px; color:var(--paper-dim); line-height:1.55; margin-bottom:16px;">Submit weekly assignments and receive a personalized 5-minute video critique directly from your mentor.</p>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber); background:rgba(227,169,76,0.18); padding:6px 10px; border-radius:4px; display:inline-block; font-weight:600; margin-top:auto; align-self:flex-start;">★ Practitioner Review</div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div onclick="window.location.href='404.html'" style="display:flex; flex-direction:column; cursor:pointer; background:var(--desk-2); border:1px solid var(--rule-strong); border-radius:10px; padding:32px 24px; position:relative; transition:all 0.25s ease;" onmouseover="this.style.borderColor='var(--amber)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='var(--rule-strong)'; this.style.transform='translateY(0)';">
+        <span style="font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--amber); letter-spacing:0.12em; display:block; margin-bottom:12px;">STEP 04 / GRADUATION</span>
+        <h4 style="font-size:20px; color:var(--paper); margin-bottom:10px;">Export Work & Guild</h4>
+        <p style="font-size:14px; color:var(--paper-dim); line-height:1.55; margin-bottom:16px;">Export commercial-grade portfolio pieces and unlock perpetual access to our global alumni Slack guilds.</p>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:var(--moss); background:rgba(107,138,108,0.15); padding:6px 10px; border-radius:4px; display:inline-block; margin-top:auto; align-self:flex-start;">✓ Lifetime Slack Access</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section style="background:rgba(38,45,34,0.4); border-top:1px solid var(--rule);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Membership & Pricing</span>
+      <h2>Simple, transparent investment in INR (₹).</h2>
+      <p>Pay per individual class or join as an annual member for unlimited access across all subjects.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <h4>Drop-in Pass</h4>
+        <span class="amount">Per class</span>
+        <span class="per">from ₹3,499 · single class enrollment</span>
+        <ul>
+          <li>Full access to 1 complete class</li>
+          <li>Live sessions + HD recordings</li>
+          <li>Direct 1:1 instructor critique</li>
+        </ul>
+        <a class="btn btn-ghost" style="width:100%; justify-content:center;" href="404.html">Browse classes</a>
+      </div>
+
+      <div class="price-card featured">
+        <h4>Monthly Pass</h4>
+        <span class="amount">₹1,499</span>
+        <span class="per">per month · cancel anytime</span>
+        <ul>
+          <li>Unlimited classes across all 6 subjects</li>
+          <li>Priority seats in live cohorts</li>
+          <li>Alumni guild community access</li>
+        </ul>
+        <a class="btn btn-dark" style="width:100%; justify-content:center;" href="404.html">Start Membership</a>
+      </div>
+
+      <div class="price-card">
+        <h4>Annual Membership</h4>
+        <span class="amount">₹11,999</span>
+        <span class="per">per year · save 33% (₹999/mo equivalent)</span>
+        <ul>
+          <li>Everything in Monthly Pass</li>
+          <li>2 free class gift passes per year</li>
+          <li>1-on-1 career mentoring session</li>
+        </ul>
+        <a class="btn btn-ghost" style="width:100%; justify-content:center;" href="404.html">Go Annual</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Student Stories</span>
+      <h2>What our learners say.</h2>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Being able to log in weekly and watch personalized video critiques from my instructor turned my rough sketches into editorial cover art."</p>
+        <div class="testi-author">
+          <img src="assets/student_clara.png" class="testi-avatar" alt="Clara Bennett">
+          <div>
+            <div class="testi-name">Clara Bennett</div>
+            <div class="testi-role">Illustration Guild Member</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <p>"I tried learning Python for years through video tutorials. Building a real automation script in a 12-person cohort made it finally click."</p>
+        <div class="testi-author">
+          <img src="assets/student_david.png" class="testi-avatar" alt="David Chen">
+          <div>
+            <div class="testi-name">David Chen</div>
+            <div class="testi-role">Software Guild Learner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <p>"The live sourdough weekend workshop gave me the confidence to open my neighborhood pop-up bakery. High touch and worth every rupee."</p>
+        <div class="testi-author">
+          <img src="assets/student_elena.png" class="testi-avatar" alt="Elena Rostova">
+          <div>
+            <div class="testi-name">Elena Rostova</div>
+            <div class="testi-role">Culinary Arts Graduate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOMEPAGE FAQ SECTION -->
+<section style="background:rgba(38,45,34,0.4); border-top:1px solid var(--rule);">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center; margin:0 auto 44px;">
+      <span class="eyebrow">Studio Help Center</span>
+      <h2>Frequently asked questions.</h2>
+      <p>Everything you need to know about live studio cohorts and enrollment.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open" onclick="this.classList.toggle('open')">
+        <div class="faq-question">How do live video critiques work? <span>▼</span></div>
+        <div class="faq-answer">Each week after submitting your craft assignment, your instructor records a 5-minute personalized video screen share reviewing your exact work, offering precise technique adjustments.</div>
+      </div>
+
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-question">What payment methods are supported in Indian Rupees (₹)? <span>▼</span></div>
+        <div class="faq-answer">We accept all major Indian payment methods including UPI (Google Pay, PhonePe, Paytm), Net Banking, Rupay, Visa, and Mastercard debit/credit cards.</div>
+      </div>
+
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-question">What if I cannot attend a live studio session? <span>▼</span></div>
+        <div class="faq-answer">All live studio hours are recorded in 4K HD and posted to your cohort portal within 2 hours of completion. You can catch up asynchronously anytime.</div>
+      </div>
+
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-question">What is your refund guarantee policy? <span>▼</span></div>
+        <div class="faq-answer">We offer a 100% money-back refund within the first 14 days of cohort commencement if you feel the studio experience isn't the right fit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA BANNER -->
+<section>
+  <div class="wrap">
+    <div class="cta-banner">
+      <h2>Ready to master your next craft?</h2>
+      <p>Join over 12,500+ active studio learners. Pick your craft, choose your enrollment pass in Indian Rupees (₹), and start building real portfolio work.</p>
+      <a class="btn btn-primary" href="404.html" style="font-size:16px; padding:16px 32px;">Start Learning Journey (in ₹) →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;"><img src="assets/stackly_ (1).webp" alt="Stackly Logo" style="height:48px; width:auto; border-radius:4px; filter:brightness(0) invert(1);"></div>
+        <p style="color:var(--paper-dim); font-size:14px; max-width:40ch; margin-bottom:24px; line-height:1.6;">Small classes, taught by people who still do the work. We believe in practical execution over passive theory. Join our vibrant community of independent creators and builders.</p>
+        <div style="display:flex; gap:16px; align-items:center;">
+          <a href="404.html" aria-label="X (Twitter)" style="color:var(--paper-dim); display:flex; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="404.html" aria-label="Instagram" style="color:var(--paper-dim); display:flex; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="404.html" aria-label="LinkedIn" style="color:var(--paper-dim); display:flex; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="404.html" aria-label="YouTube" style="color:var(--paper-dim); display:flex; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.501 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.377.55 9.377.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="404.html" aria-label="GitHub" style="color:var(--paper-dim); display:flex; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.111.82-.261.82-.577 0-.285-.011-1.04-.015-2.04-3.338.726-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.814 1.102.814 2.222 0 1.606-.015 2.898-.015 3.293 0 .319.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Subjects</h5>
+        <ul>
+          <li><a href="404.html">Visual Design</a></li>
+          <li><a href="404.html">Code Systems</a></li>
+          <li><a href="404.html">Culinary Arts</a></li>
+          <li><a href="404.html">Spoken Languages</a></li>
+          <li><a href="404.html">Audio Production</a></li>
+          <li><a href="404.html">Studio Strategy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="instructors.html">Instructors</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Contact</h5>
+        <ul style="display:flex; flex-direction:column; gap:12px;">
+          <li><a href="mailto:hello@stackly.edu" style="display:flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            hello@stackly.edu
+          </a></li>
+          <li><a href="tel:+919876543210" style="display:flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            +91 98765 43210
+          </a></li>
+          <li style="line-height:1.4;"><a href="404.html" style="display:flex; align-items:flex-start; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>MMR Complex, Chinna Thirupathi,<br>Salem, Tamil Nadu 636008, India</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Stackly Studio. All rights reserved.</span>
+      <span>
+        <a href="404.html" style="color:var(--paper-dim); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">Privacy Policy</a>
+        · 
+        <a href="404.html" style="color:var(--paper-dim); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--paper-dim)'">Terms of Service</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

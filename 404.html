@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | Stackly Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#20261F;
+    --desk-2:#262D22;
+    --paper:#F6F1E4;
+    --paper-dim:#EAE3D0;
+    --ink:#1B2019;
+    --ink-soft:#4B5245;
+    --moss:#6B8A6C;
+    --moss-deep:#4B6650;
+    --amber:#E3A94C;
+    --amber-glow: rgba(227,169,76,0.18);
+    --rule: rgba(246,241,228,0.14);
+    --rule-strong: rgba(246,241,228,0.28);
+    --radius: 8px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: linear-gradient(135deg, rgba(32,38,31,0.92) 0%, rgba(20,24,19,0.96) 100%), url('assets/bg_signin.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    text-align:center;
+  }
+  a{color:inherit; text-decoration:none;}
+  
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:""; width:16px; height:1px; background:var(--amber); display:inline-block;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--paper);
+    line-height:1.1;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:'Inter';
+    font-weight:600;
+    font-size:15px;
+    padding:14px 26px;
+    border-radius:6px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .btn-primary{ background:var(--amber); color:#20261F; }
+  .btn-primary:hover{ transform:translateY(-2px); background:#f0b457; box-shadow:0 8px 24px var(--amber-glow); }
+  .btn-ghost{ border-color:var(--rule-strong); color:var(--paper); background:transparent; }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+  .error-card{
+    background:var(--desk-2);
+    border:1px solid var(--rule-strong);
+    border-radius:12px;
+    padding:56px 40px;
+    width:100%;
+    max-width:560px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7);
+  }
+  .error-num{
+    font-family:'Fraunces';
+    font-size:84px;
+    color:var(--amber);
+    line-height:1;
+    margin-bottom:12px;
+  }
+  .error-card h1{ font-size:32px; margin-bottom:12px; }
+  .error-card p{ color:var(--paper-dim); font-size:15.5px; line-height:1.6; margin-bottom:32px; }
+  .actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<div class="error-card">
+  <div class="error-num">404</div>
+  <span class="eyebrow">Studio Error</span>
+  <h1>Craft Space Not Found</h1>
+  <p>The authentication route, OAuth portal, or password reset page you requested is currently undergoing maintenance or does not exist.</p>
+  
+  <div class="actions">
+    <button class="btn btn-primary" onclick="window.history.back();">← Previous Page</button>
+    <a class="btn btn-ghost" href="index.html">Homepage</a>
+  </div>
+</div>
+
+</body>
+</html>
